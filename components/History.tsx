@@ -10,20 +10,20 @@ const History: React.FC = () => {
             <span className="text-xs font-bold text-blue-500 uppercase tracking-[0.3em] mb-4 block">About Me</span>
             <h2 className="text-3xl font-bold text-slate-900 mb-6">Engineering Background</h2>
             <p className="text-slate-600 leading-relaxed text-lg">
-              I am a Senior Java Software Engineer focused on backend and enterprise application development. My experience spans SaaS platforms, pharmaceutical LIMS, agricultural research systems, retailer and distributor engagement platforms, and product traceability solutions. I work across Java/Spring Boot backends, React interfaces, relational databases, authentication, integrations, and AWS deployments.
+              I am a Senior Java Software Engineer with 3.5+ years of experience focused on backend and enterprise application development. My work spans multi-tenant SaaS platforms, pharmaceutical LIMS/MES, event-driven CDC pipelines with Kafka and Debezium, transactional loyalty and reconciliation systems, and industrial hardware integrations across Java 17, Spring Boot, MySQL/SQL Server, Redis, React.js, and AWS.
             </p>
           </div>
-          
+
           <div className="flex flex-col items-start mb-12">
             <span className="text-xs font-bold text-blue-500 uppercase tracking-[0.3em] mb-4 block">Experience</span>
             <h2 className="text-4xl md:text-5xl font-extrabold text-[#2d3436]">Professional Timeline</h2>
           </div>
-          
+
           <div className="space-y-4">
             {EXPERIENCES.map((exp) => (
               <div key={exp.id} className="relative pl-8 md:pl-12 border-l-2 border-gray-200 pb-16 last:pb-0">
                 <div className="absolute left-[-9px] top-1 w-4 h-4 rounded-full bg-white border-4 border-blue-500 z-10" />
-                
+
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-6 gap-3">
                   <div className="flex flex-col items-start">
                     <h3 className="text-xl md:text-2xl font-bold text-[#2d3436] mb-1 leading-tight">{exp.role}</h3>
@@ -33,7 +33,7 @@ const History: React.FC = () => {
                     {exp.period}
                   </span>
                 </div>
-                
+
                 <ul className="space-y-3 list-disc ml-5 text-gray-600 font-medium leading-relaxed text-sm md:text-base max-w-2xl marker:text-gray-300">
                   {exp.description.map((point, i) => (
                     <li key={i} className="pl-1">{point}</li>

@@ -3,26 +3,26 @@ import React from 'react';
 const EngineeringFocus: React.FC = () => {
   const cards = [
     {
-      title: "Backend Engineering",
-      description: "Java 17, Spring Boot, REST APIs, authentication, business workflows."
+      title: "Backend & Concurrency",
+      description: "Java 17, Spring Boot, Hibernate, transactional integrity, pessimistic locking, and SQL optimization."
     },
     {
-      title: "Enterprise Systems",
-      description: "LIMS, ERP-style workflows, traceability, hierarchy and RBAC."
+      title: "Multi-Tenant SaaS & LIMS",
+      description: "Database-per-tenant provisioning, Flyway migrations, RBAC, OAuth 2.0, and enterprise workflows."
     },
     {
-      title: "Full-Stack Product Ownership",
-      description: "Backend, React frontend, database, integrations and deployment."
+      title: "Event-Driven & Integrations",
+      description: "Apache Kafka, Debezium CDC, TCP/IP industrial printer sockets, and payment/API integrations."
     },
     {
-      title: "Production & Cloud",
-      description: "AWS EC2, Nginx, releases, server configuration."
+      title: "Production & Cloud Delivery",
+      description: "AWS EC2, Nginx, Tomcat JVM tuning, end-to-end ownership, and small-team technical leadership."
     }
   ];
 
   const highlights = [
-    { value: "4+", label: "Years Professional Experience" },
-    { value: "6", label: "Featured Enterprise Projects" },
+    { value: "3.5+", label: "Years Professional Experience" },
+    { value: "6", label: "Major Enterprise Projects" },
     { value: "Java 17", label: "Primary Backend Stack" }
   ];
 

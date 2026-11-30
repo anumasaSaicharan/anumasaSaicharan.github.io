@@ -5,171 +5,175 @@ export const PROJECTS: Project[] = [
     id: 'emtransq',
     title: 'EmtransQ',
     category: 'Product Traceability & Authentication | SaaS',
-    architecture: 'Multi-Tenant SaaS',
-    ownership: 'Sole full-stack owner',
-    description: 'Production multi-tenant SaaS platform for product traceability and authentication. Generates unique product UIDs and QR labels at production and enables end users to verify product authenticity through a web-based verification flow.',
-    technologies: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'Redis', 'Spring Security', 'AWS EC2', 'Nginx'],
+    architecture: 'Multi-Tenant Monolithic SaaS',
+    status: 'Commercial Production',
+    scale: '~200,000 generated UIDs (2 customer companies)',
+    ownership: 'Independent technical owner',
+    description: 'Subscription-based multi-tenant SaaS platform for product traceability and authenticity verification. Provisions isolated tenant databases, enforces UID quotas via subscription billing, and serves Redis-backed QR verification flows.',
+    technologies: ['Java 17', 'Spring Boot', 'React.js', 'MySQL', 'Redis', 'Flyway', 'Spring Security', 'JWT', 'OAuth 2.0', 'Cashfree', 'AWS EC2', 'Nginx'],
+    details: {
+      problem: 'Brands needed a subscription-ready traceability platform that guarantees strict customer data isolation, prevents unauthorized UID over-generation, and handles fast public QR authenticity checks.',
+      solution: 'Engineered a multi-tenant monolithic SaaS architecture with a central tenant registry, automated per-tenant MySQL database provisioning via Flyway, JWT-driven tenant database routing, Cashfree billing, and Redis-backed QR verification.',
+      technicalDecisions: [
+        'Central parent registry with automated database-per-tenant provisioning and Flyway migrations',
+        'JWT-based tenant identification and dynamic datasource routing across isolated schemas',
+        'Spring Security with OAuth 2.0, refresh tokens, and single-device forced session invalidation',
+        'Cashfree payment gateway integration with subscription lifecycle and UID quota enforcement',
+        'Redis-backed QR verification lookup to reduce primary database read load',
+        'Production deployment on AWS EC2 behind Nginx reverse proxy'
+      ]
+    }
+  },
+  {
+    id: 'primaryoperator',
+    title: 'Primary Operator Interface',
+    category: 'Industrial Serialization & CDC Sync',
+    architecture: 'Offline-Capable Plant + Central Cloud',
+    status: 'Plant Trials Completed',
+    ownership: 'Sole developer',
+    description: 'Industrial label printing, product serialization, and QR authenticity platform connecting local manufacturing plant lines with centralized verification infrastructure.',
+    technologies: ['Java 17', 'Spring Boot', 'React.js', 'MySQL', 'Apache Kafka', 'Debezium', 'CDC', 'TCP/IP Sockets', 'Spring Security', 'JWT', 'AWS'],
     details: {
       technicalDecisions: [
-        'Multi-tenant architecture',
-        'Tenant-isolated databases',
-        'Tenant ID propagation through request context',
-        'Backend tenant authorization',
-        'Redis-based verification',
-        'Spring Security & OAuth authentication',
-        'Session handling & single-device login',
-        'Subscription workflows'
+        'TCP/IP socket integration with industrial Domino printers using five-command buffering',
+        '24-character alphanumeric UID generation combining SecureRandom, UUID, and manufacturing context with uniqueness constraints',
+        'Embedded Debezium inside Spring Boot capturing MySQL binary log changes into Apache Kafka',
+        'Offline-capable plant operations with automatic synchronization recovery, duplicate handling, and acknowledgement tracking',
+        'JWT/Spring Security operator access control, company-specific verification domains, and permission-based consumer scan history'
       ]
     }
   },
   {
     id: 'savvynutri',
-    title: 'Savvy Nutri',
-    category: 'Pharmaceutical LIMS/MES',
-    architecture: 'Monolithic Application',
-    ownership: 'End-to-end development ownership',
-    description: 'End-to-end pharmaceutical manufacturing platform covering the lifecycle from customer demand and procurement through quality checks, production, packing, shipment, and billing.',
-    technologies: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'AWS EC2'],
+    title: 'Savvy Nutri LIMS/MES',
+    category: 'Pharmaceutical Manufacturing & Quality',
+    architecture: 'Monolithic Enterprise Application',
+    status: 'Development Completed',
+    ownership: 'Technical lead (3–4 devs) & sole finisher',
+    description: 'Comprehensive pharmaceutical LIMS and MES digitizing end-to-end manufacturing, material traceability, quality testing, and compliance-oriented workflows.',
+    technologies: ['Java 17', 'Spring Boot', 'React.js', 'MySQL', 'Spring Security', 'JWT', 'OAuth 2.0'],
     details: {
       technicalDecisions: [
-        'Backend workflows and database structures',
-        'Role-Based Access Control (RBAC)',
-        'Business validations and end-to-end traceability',
-        'Audit-oriented record keeping',
-        'Workflow: Procurement → QC → QA → Production → BMR → IPQC → Finished Goods → Packing → Shipment/Billing'
-      ]
-    }
-  },
-  {
-    id: 'primaryserialization',
-    title: 'Primary Serialization Application',
-    category: 'Product Traceability & Verification',
-    description: 'Primary serialization application extending UID/QR-based product traceability and verification workflows with industrial printing integration.',
-    technologies: ['Java', 'Spring Boot', 'React.js', 'TypeScript', 'MySQL', 'AWS EC2', 'Kafka'],
-    details: {
-      technicalDecisions: [
-        'Industrial printers integration',
-        'Kafka-based event-driven processing for serialization workflows'
+        'Initially led 3–4 developers across module setup, code reviews, and estimation before completing the system independently',
+        'Order-to-dispatch coverage: sales/purchase orders, raw material procurement, GRN, and material issuance',
+        'Quality and manufacturing workflows: sample collection, QC/QA approvals, BMR, IPQC, and FGQC',
+        'CAPA, deviations, OOS management, document management, packing, inventory, and dispatch'
       ]
     }
   },
   {
     id: 'vyaparmitra',
     title: 'Vyapar Mitra',
-    category: 'Retailer & Distributor Engagement',
-    scale: '~70,000 users',
-    description: 'Employee, Retailer and distributor engagement platform supporting hierarchical operations, role-based access control, sales programs, loyalty campaigns, coupon redemption, cashback programs, and user engagement workflows.',
-    technologies: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'AWS EC2'],
+    category: 'Retailer, Distributor & Employee Engagement',
+    architecture: 'Transactional Backend & Multi-DB Sync',
+    status: 'Production',
+    scale: '~100,000 network records',
+    ownership: 'Primary backend owner',
+    description: 'Agricultural retailer, distributor, and employee engagement platform built from scratch, powering hierarchical operations, loyalty transfers, Zaggle redemptions, and third-party agri-services.',
+    technologies: ['Java 17', 'Spring Boot', 'Hibernate', 'MySQL', 'JDBC', 'JdbcTemplate', 'JMeter', 'AWS', 'Tomcat'],
     details: {
       technicalDecisions: [
-        'Hierarchical operations',
-        'Role-based access control',
-        'Sales programs and loyalty campaigns',
-        'Coupon redemption & cashback programs'
+        'Pessimistic locking to prevent concurrent loyalty calculation inconsistencies and duplicate refunds',
+        'Zaggle redemption integration with full/partial refund reconciliation and transaction/order-item validation',
+        'Multi-database connectivity via JdbcTemplate with 3x daily scheduled sync (500–1,000 paginated records/batch)',
+        'Thread-based QR processing (up to 30 QR codes/batch) and JMeter load testing up to 500 API requests',
+        'Role-based hierarchical access control, OTP/SMS/DLT login, and Weather, Pest, Crop Disease, and Mandi APIs'
       ]
     }
   },
   {
     id: 'subeejkisan',
     title: 'Subeej Kisan',
-    category: 'Farmer Information & Operations',
-    scale: '~150,000 farmers',
-    description: 'Farmer-focused information and engagement platform supporting hierarchical organizational operations and tracking from organizational levels through farmer-level interactions.',
-    technologies: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'AWS EC2']
+    category: 'Farmer Engagement & Operations',
+    status: 'Production',
+    scale: '~150,000 farmer records',
+    ownership: 'Backend contributor',
+    description: 'Farmer onboarding, referral, and agricultural assistance platform supporting master data reporting and field-level operations.',
+    technologies: ['Java 17', 'Spring Boot', 'Hibernate', 'MySQL', 'AWS'],
+    details: {
+      technicalDecisions: [
+        'Master data APIs and reporting pipelines across ~150,000 farmer database records',
+        'Weather and crop disease diagnosis integrations reusing components built for Vyapar Mitra',
+        'Cross-application Mandi price retrieval to eliminate redundant external API calls'
+      ]
+    }
   },
   {
     id: 'mcrc',
-    title: 'MCRC',
+    title: 'MCRC (Multi Crop Research Center)',
     category: 'Agricultural Research Operations',
-    description: 'Enterprise agricultural research operations platform supporting farm operations, inventory handling, central-store activities, equipment management, and repair and maintenance workflows.',
-    technologies: ['Java', 'Spring Boot', 'Microsoft SQL Server', 'IBM Cloud']
+    status: 'Production',
+    ownership: 'Backend developer & production support',
+    description: 'Enterprise platform for Corteva Agriscience managing agricultural research operations, central-store inventory, equipment tracking, and maintenance workflows.',
+    technologies: ['Java 17', 'Spring Boot', 'Hibernate', 'Microsoft SQL Server', 'Maven', 'IBM Cloud', 'Tomcat'],
+    details: {
+      technicalDecisions: [
+        'Greenfield Spring Boot REST API development backed by Hibernate and Microsoft SQL Server',
+        'Advocated adoption of Java 17 and Maven-based dependency management',
+        'Resolved recurring application shutdowns by reconfiguring Tomcat JVM heap allocation to 4 GB'
+      ]
+    }
   }
 ];
 
 export const EXPERIENCES: Experience[] = [
   {
     id: 'exp1',
-    company: 'Cognivox Solutions',
+    company: 'Logiq Systems Hub Private Limited',
     role: 'Senior Java Software Engineer',
     period: 'Sep 2025 – Present',
     description: [
-      'Sole full-stack owner of EmtransQ, a production multi-tenant SaaS platform built with Java, Spring Boot, React.js, and MySQL.',
-      'Designed and implemented multi-tenant architecture, including tenant-isolated databases, context propagation, and subscription workflows.',
-      'Work directly with clients to gather requirements, propose technical solutions, and provide deployment and production support.',
-      'Directed 3–4 junior developers across module implementation and QA while owning system design and release sign-off.',
-      'Built and independently maintain Savvy Nutri, a pharmaceutical LIMS/MES for end-to-end manufacturing workflows.',
-      'Delivered a primary serialization and product verification application integrating industrial printers and Kafka-based event processing.',
-      'Manage AWS EC2 deployments, Nginx configuration, production releases, and operational support.'
+      'Own architecture, backend engineering, and production delivery for EmtransQ, a multi-tenant SaaS traceability platform (~200,000 UIDs generated across two customer companies) using Java 17, Spring Boot, MySQL, Redis, Flyway, and Cashfree.',
+      'Sole developer for Primary Operator Interface, integrating industrial Domino printers via TCP/IP sockets and implementing offline-resilient plant-to-cloud sync with embedded Debezium, MySQL binary logging, and Apache Kafka.',
+      'Led a team of 3–4 developers during the initial build of Savvy Nutri LIMS/MES—handling BRDs, architecture, estimation, task allocation, and code reviews—before completing full-lifecycle workflows independently.',
+      'Manage end-to-end delivery across client demonstrations, Spring Security/JWT/OAuth 2.0 authentication, React.js UI workflows, and AWS EC2/Nginx deployments.'
     ]
   },
   {
     id: 'exp2',
-    company: 'Empover i-Tech Pvt Ltd',
-    role: 'Assistant System Engineer (Java Developer)',
+    company: 'Empover i-Tech Pvt. Ltd.',
+    role: 'Assistant System Engineer',
     period: 'Apr 2023 – Sep 2025',
     description: [
-      'Developed and maintained Spring Boot REST APIs for platforms serving over 200,000 users; optimized SQL queries, reducing average API response time by ~25%.',
-      'Implemented Redis caching and SQL indexing for high-traffic endpoints, reducing database load and latency by ~30%.',
-      'Developed secure REST integrations with payment gateways and third-party services, supporting >50,000 transactions monthly.',
-      'Built reusable React.js components and integrated frontend workflows for a platform receiving over 1 million monthly visits.',
-      'Maintained backend functionality for Vyapar Mitra, Subeej Kisan, MCRC, and UID/label printing systems.'
-    ]
-  },
-  {
-    id: 'exp3',
-    company: 'Empover i-Tech Pvt Ltd',
-    role: 'Java Developer Intern',
-    period: 'Oct 2022 – Mar 2023',
-    description: [
-      'Implemented distributed caching using Redis, Caffeine, and Ehcache, improving application performance by ~35%.',
-      'Optimized SQL queries and developed backend APIs supporting over 10,000 daily transactions.',
-      'Developed React.js UI enhancements and API integrations, improving user experience and reducing page abandonment by ~15%.'
+      'Built the Vyapar Mitra backend from scratch (~100,000 retailer, distributor, and employee records), implementing hierarchical RBAC, loyalty point transfers, Zaggle redemptions, and full/partial refund reconciliation.',
+      'Prevented concurrent loyalty calculation inconsistencies using pessimistic locking, added multi-database sync via JdbcTemplate (3x daily, 500–1,000 records/batch), and ran JMeter tests up to 500 API requests.',
+      'Contributed master data APIs, reporting, and cross-application Mandi/Weather/Crop Disease integrations for Subeej Kisan (~150,000 farmer records).',
+      'Developed greenfield Spring Boot REST APIs with Hibernate and MS SQL Server for MCRC (Corteva Agriscience), championed Java 17 and Maven adoption, and resolved recurring shutdowns by tuning Tomcat JVM heap to 4 GB.'
     ]
   }
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: 'Languages',
-    skills: ['Java (8/17)', 'SQL']
+    title: 'Languages & Core Java',
+    skills: ['Java 17', 'Java 8', 'SQL', 'OOP', 'Collections & Streams', 'Multithreading & Concurrency']
   },
   {
-    title: 'Backend Frameworks',
-    skills: ['Spring Boot', 'Spring Security', 'Hibernate', 'Spring Cloud', 'RESTful APIs', 'Microservices']
+    title: 'Backend & Security',
+    skills: ['Spring Boot', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'RESTful APIs', 'JWT', 'OAuth 2.0', 'RBAC']
   },
   {
-    title: 'Databases & Caching',
-    skills: ['MySQL', 'Microsoft SQL Server', 'Redis', 'SQL Optimization', 'Database Indexing']
+    title: 'Databases & Engineering',
+    skills: ['MySQL', 'Microsoft SQL Server', 'Redis', 'JDBC', 'JdbcTemplate', 'Pessimistic Locking', 'Indexing & Query Optimization', 'Flyway']
   },
   {
-    title: 'Messaging & Data Integration',
-    skills: ['Apache Kafka', 'Debezium', 'Change Data Capture (CDC)', 'Event-Driven Architecture']
+    title: 'Messaging & Architecture',
+    skills: ['Apache Kafka', 'Debezium', 'Change Data Capture (CDC)', 'Multi-Tenant SaaS', 'Event-Driven Architecture', 'TCP/IP Sockets', 'Scheduled Batch Processing']
   },
   {
-    title: 'Cloud & DevOps',
-    skills: ['AWS EC2', 'AWS S3', 'Nginx', 'IBM Cloud', 'Git', 'Maven']
-  },
-  {
-    title: 'Frontend Development',
-    skills: ['React.js', 'Flutter', 'UI Components', 'REST API Integration']
-  },
-  {
-    title: 'AI-Assisted Development',
-    skills: ['ChatGPT', 'Claude', 'GitHub Copilot', 'Code Generation', 'Debugging', 'Refactoring', 'Frontend Development']
+    title: 'Cloud & Deployment',
+    skills: ['AWS EC2', 'AWS S3', 'Nginx', 'Apache Tomcat', 'IBM Cloud', 'Linux', 'Git', 'Maven']
   },
   {
     title: 'Testing & Tools',
-    skills: ['JUnit', 'JMeter', 'Postman', 'API Testing']
+    skills: ['JUnit', 'Mockito', 'JMeter', 'Postman', 'Unit & API Testing']
   },
   {
-    title: 'Core Concepts',
-    skills: [
-      'Multi-Tenant SaaS Architecture',
-      'System Design',
-      'Database Optimization',
-      'Workflow Automation',
-      'Role-Based Access Control',
-      'Agile Methodology'
-    ]
+    title: 'Frontend & AI-Assisted Engineering',
+    skills: ['React.js', 'OpenAI Codex', 'Claude Code', 'GitHub Copilot', 'Gemini Code Assist']
+  },
+  {
+    title: 'Familiarity',
+    skills: ['Microservices', 'Spring Cloud', 'Flutter']
   }
 ];
